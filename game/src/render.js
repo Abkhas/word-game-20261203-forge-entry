@@ -123,7 +123,8 @@ export function createRenderer() {
     feedback.textContent = round.feedback;
     feedback.classList.toggle('bad', round.feedback.includes('fizzles'));
     $('hint-count').textContent = String(round.hintsLeft);
-    $('forge-btn').disabled = round.selected.length !== 2;
+    $('forge-btn').classList.toggle('disabled', round.selected.length !== 2);
+    $('forge-btn').setAttribute('aria-disabled', String(round.selected.length !== 2));
     drawHand(round);
     drawForgedList(round);
   }
